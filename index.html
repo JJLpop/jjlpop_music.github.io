@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线播放器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="qq-player">
+        <!-- 顶部导航 -->
+        <header class="qq-header">
+            <div class="header-left">
+                <h1 class="logo"><i class="fas fa-music"></i>JJLpop音乐</h1>
+            </div>
+            <div class="header-center">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索音乐">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="upload-btn">上传音乐</button>
+            </div>
+        </header>
+        
+        <!-- 主内容区 -->
+        <main class="qq-main">
+            <!-- 左侧菜单 -->
+            <aside class="qq-sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-home"></i>
+                        <span>我的音乐</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-heart"></i>
+                        <span>我喜欢的音乐</span>
+                    </a>
+                </nav>
+            </aside>
+            
+            <!-- 中间内容 -->
+            <section class="qq-content">
+                <div class="content-header">
+                    <h2>本地音乐</h2>
+                    <label for="file-input" class="add-music-btn">
+                        <i class="fas fa-plus"></i>
+                        添加音乐
+                    </label>
+                    <input type="file" id="file-input" accept="audio/*" multiple style="display: none;">
+                </div>
+                
+                <!-- 歌曲列表 -->
+                <div class="songs-list-container">
+                    <table class="songs-table">
+                        <thead>
+                            <tr>
+                                <th class="col-index">#</th>
+                                <th class="col-title">歌曲</th>
+                                <th class="col-artist">歌手</th>
+                                <th class="col-album">专辑</th>
+                                <th class="col-duration">时长</th>
+                                <th class="col-operation">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="songs-table-body">
+                            <!-- 歌曲列表将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- 右侧播放列表 -->
+            <aside class="qq-playlist-panel">
+                <div class="playlist-header">
+                    <h3>播放列表</h3>
+                    <span class="playlist-count" id="playlist-count">0</span>
+                </div>
+                <div class="playlist-content">
+                    <ul id="playlist" class="qq-playlist"></ul>
+                </div>
+            </aside>
+        </main>
+        
+        <!-- 底部播放器 -->
+        <footer class="qq-footer">
+            <!-- 音频元素 -->
+            <audio id="audio" preload="metadata"></audio>
+            
+            <!-- 当前播放信息 -->
+            <div class="footer-left">
+                <div class="current-song-info">
+                    <div class="album-cover">
+                        <img id="album-cover-img" src="" alt="专辑封面" class="cover-img">
+                        <div class="cover-bg">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="cover-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="song-details">
+                        <h4 id="current-title">未选择音乐</h4>
+                        <p class="artist-name">未知歌手</p>
+                    </div>
+                    <div class="song-actions">
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 播放控制 -->
+            <div class="footer-center">
+                <!-- 播放控制按钮 -->
+                <div class="play-controls">
+                    <button class="control-btn mode-btn" title="播放模式">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <button id="prev-btn" class="control-btn" title="上一曲">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button id="play-btn" class="control-btn play-btn" title="播放">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button id="next-btn" class="control-btn" title="下一曲">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+                
+                <!-- 进度条 -->
+                <div class="progress-section">
+                    <span class="time-display" id="current-time">00:00</span>
+                    <div class="progress-container">
+                        <input type="range" id="progress" min="0" max="100" value="0" step="0.1">
+                    </div>
+                    <span class="time-display" id="duration">00:00</span>
+                </div>
+            </div>
+            
+            <!-- 音量控制 -->
+            <div class="footer-right">
+                <div class="volume-control">
+                    <button class="volume-btn" title="音量">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <input type="range" id="volume" min="0" max="100" value="80" step="1">
+                </div>
+                <button class="playlist-toggle-btn" title="播放列表">
+                    <i class="fas fa-list-ul"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
